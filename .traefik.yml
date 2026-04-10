@@ -1,0 +1,20 @@
+displayName: "Response Transform"
+type: middleware
+import: github.com/danielbjornadal/traefik-response-transform-plugin
+
+summary: "Buffers upstream responses, optionally rewrites the body with regex, and applies response header set/add/remove rules. Supports gzip and deflate content encodings."
+
+testData:
+  lastModified: true
+  monitoring:
+    methods:
+      - GET
+    types:
+      - text/html
+  rewrites:
+    - regex: "foo"
+      replacement: "bar"
+  responseHeaders:
+    - name: "X-Transformed"
+      value: "1"
+      action: set
